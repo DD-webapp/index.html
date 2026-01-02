@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration</title>
+</head>
+<body>
+
+<h2>Registration Form</h2>
+
+<form onsubmit="return validateForm()">
+    <label>Name:</label><br>
+    <input type="text" id="name"><br><br>
+
+    <label>Department:</label><br>
+    <input type="text" id="dept"><br><br>
+
+    <label>Mobile Number:</label><br>
+    <input type="tel" id="mobile"><br><br>
+
+    <input type="submit" value="Register">
+</form>
+
+<script>
+function validateForm() {
+
+    var name = document.getElementById("name").value;
+    var dept = document.getElementById("dept").value;
+    var mobile = document.getElementById("mobile").value;
+
+    // VALIDATION
+    if (name == "" || dept == "" || mobile == "") {
+        alert("Registration Failed: All fields are required");
+        return false;
+    }
+    else if (mobile.length != 10) {
+        alert("Registration Failed: Mobile number must be 10 digits");
+        return false;
+    }
+    else {
+        alert("Registered Successfully");
+        return true;
+    }
+}
+</script>
+</body>
+</html>
